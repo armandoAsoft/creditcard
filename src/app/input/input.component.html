@@ -1,0 +1,36 @@
+<div class="field">
+  <label class="label">{{ label() }}</label>
+  <div class="control">
+    <input class="input"
+      [class.is-danger]="hasErrors()"
+      [formControl]="control()" />
+  </div>
+  @if (hasErrors()) {
+    @if (control().errors?.['required']) {
+      <div class="help is-danger">Value is required.</div>
+    }
+    @if (control().errors?.['minlength']) {
+      <div class="help is-danger">
+        Value you entered is
+        {{control().errors?.['minlength'].actualLength}}
+        characters long, but it cannot be longer than
+        {{control().errors?.['minlength'].requiredLength}}
+        characters long.
+      </div>
+    }
+    @if (control().errors?.['maxlength']) {
+      <div class="help is-danger">
+        Value you entered is
+        {{control().errors?.['maxlength'].actualLength}}
+        characters long, but it cannot be longer than
+        {{control().errors?.['maxlength'].requiredLength}}
+        characters long.
+      </div>
+    }
+    @if (control().errors?.['pattern']) {
+      <div class="help is-danger">
+        Invalid format.
+      </div>
+    }
+  }
+</div>
